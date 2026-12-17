@@ -219,14 +219,11 @@ class BggClient:
                                 rank_val = rank.get("value")
                                 break
 
-                    raw_user_rating = (
-                        rating.get("value") if rating is not None else None
-                    )
-                    user_rating = (
-                        raw_user_rating
-                        if raw_user_rating and raw_user_rating != "N/A"
-                        else None
-                    )
+                    user_rating = None
+                    if rating is not None:
+                        raw_user_rating = rating.get("value")
+                        if raw_user_rating and raw_user_rating != "N/A":
+                            user_rating = raw_user_rating
 
                     items.append(
                         {
@@ -330,7 +327,9 @@ class BggClient:
 
                     best_players = None
                     recommended_players = None
-                    poll_summary = item.find("poll-summary[@name='suggested_numplayers']")
+                    poll_summary = item.find(
+                        "poll-summary[@name='suggested_numplayers']"
+                    )
                     if poll_summary is not None:
                         for res in poll_summary.findall("result"):
                             res_name = res.get("name")
